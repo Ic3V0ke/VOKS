@@ -1,70 +1,71 @@
 > [!WARNING]
-> ⚠️ VOKS is currently an early experimental alpha release.
+> ⚠️ VOKS находится на ранней стадии разработки и распространяется в качестве экспериментальной альфа-версии.
 >
-> Full functionality has only been verified on the TECNO POVA 5 running Android 14. Compatibility with other smartphones is not guaranteed and depends on the manufacturer, firmware, system permissions, and available telephony audio routes.
+> На данный момент полноценная работоспособность подтверждена только на TECNO POVA 5 с Android 14. Совместимость с другими смартфонами не гарантируется и зависит от производителя, прошивки, системных разрешений и доступности телефонных аудиомаршрутов.
 >
-> The application may work partially or fail entirely on unsupported devices. Bugs, instability, and audio issues are possible.
+> На некоторых устройствах приложение может работать частично или не работать вовсе. Возможны ошибки, нестабильность и проблемы со звуком.
 
-<p align="center"><img src="desktop/public/voks.svg" alt="VOKS logo" width="100"></p>
+<p align="center"><img src="desktop/public/voks.svg" alt="Логотип VOKS" width="100"></p>
 <h1 align="center">VOKS</h1>
-<p align="center">Make and receive Android cellular calls from Windows over your local network.</p>
+<p align="center">Звонки с Android по SIM-карте через Windows и локальную сеть.</p>
+
 <p align="center">
-  <a href="https://github.com/Ic3V0ke/VOKS/releases/tag/v0.0.1-alpha"><img alt="Experimental Alpha 0.0.1" src="https://img.shields.io/badge/release-0.0.1%20Alpha-32bba4"></a>
+  <a href="https://github.com/Ic3V0ke/VOKS/releases/tag/v0.0.1-alpha"><img alt="Экспериментальная альфа 0.0.1" src="https://img.shields.io/badge/%D0%A0%D0%B5%D0%BB%D0%B8%D0%B7-0.0.1%20Alpha-32bba4"></a>
   <img alt="Windows x64" src="https://img.shields.io/badge/Desktop-Windows%20x64-4288c8">
-  <img alt="Android 12 or later" src="https://img.shields.io/badge/Agent-Android%2012%2B-3da86b">
-  <a href="LICENSE"><img alt="MIT" src="https://img.shields.io/badge/license-MIT-6c8c99"></a>
+  <img alt="Для установки нужен Android 12 или новее" src="https://img.shields.io/badge/Agent-Android%2012%2B-3da86b">
+  <a href="LICENSE"><img alt="Лицензия MIT" src="https://img.shields.io/badge/%D0%9B%D0%B8%D1%86%D0%B5%D0%BD%D0%B7%D0%B8%D1%8F-MIT-6c8c99"></a>
 </p>
 
-**English** · [Русский](README.ru.md)
+**Русский** · [English](README.en.md)
 
-[Download 0.0.1 Alpha](https://github.com/Ic3V0ke/VOKS/releases/tag/v0.0.1-alpha) · [Report an issue](https://github.com/Ic3V0ke/VOKS/issues/new/choose) · [Release verification](docs/STAGE-07.md)
+[Скачать 0.0.1 Alpha](https://github.com/Ic3V0ke/VOKS/releases/tag/v0.0.1-alpha) · [Сообщить о проблеме](https://github.com/Ic3V0ke/VOKS/issues/new/choose) · [Результаты проверки](docs/STAGE-07.md)
 
 | VOKS Desktop | VOKS Android Agent |
 | :---: | :---: |
-| <img src="docs/images/windows-alpha.png" width="560" alt="VOKS Desktop dial pad with a demonstration number"> | <img src="docs/images/android-alpha.png" width="235" alt="VOKS Android Agent settings screen"> |
+| <img src="docs/images/windows-alpha.png" width="560" alt="Клавиатура VOKS Desktop с демонстрационным номером"> | <img src="docs/images/android-alpha.png" width="235" alt="Настройки VOKS Android Agent"> |
 
-## What it does
+## Возможности
 
-- Make, answer and end ordinary SIM calls from the PC with full-duplex audio over LAN and your Windows microphone and headphones.
-- Pair once, reconnect to a trusted phone, work from the tray, and recover the phone route if the bridge drops.
-- Use Liquid Glass, Liquid Arrival and the movable in-call panel, contacts, number and contact pins, custom avatars and local call history.
-- Record calls locally in stereo WAV or FLAC, with visible REC and optional auto-recording. Use RNNoise, adjust microphone gain and choose UI sounds and global shortcuts.
-- Use a compatible phone without root or Bluetooth. The call path uses the local network and works without a cloud account.
+- Исходящие и входящие мобильные вызовы с ПК. Звук передаётся в обе стороны через микрофон и наушники Windows.
+- Однократное сопряжение по локальной сети, автоматическое подключение, работа в трее и восстановление связи.
+- Liquid Glass, анимация Liquid Arrival, плавающая панель разговора, контакты, история, закрепы и аватарки.
+- Локальная запись в WAV и FLAC с индикатором REC, шумоподавление RNNoise, звуки интерфейса и глобальные горячие клавиши.
+- На совместимых телефонах достаточно локальной сети и Shizuku. Подключение работает без Bluetooth, ROOT и обязательных облачных сервисов.
 
-## Device compatibility
+## Совместимость
 
-| Device | Android | Status |
+| Устройство | Система | Статус |
 | --- | --- | --- |
-| TECNO POVA 5 | Android 14 | Tested |
-| Other Android phones | Android 12+ required to install | Untested |
-| iPhone | iOS | Unsupported |
+| TECNO POVA 5 | Android 14 | Протестировано |
+| Другие Android-смартфоны | Для установки требуется Android 12+ | Не протестированы |
+| iPhone | iOS | Не поддерживается |
 
-Windows x64 and a supported WebView2 Runtime are required. The Windows build was verified on Windows 11. VOKS Agent needs [Shizuku](https://shizuku.rikka.app/download/) and Android's phone app role.
+Для Desktop нужны Windows x64 и WebView2 Runtime. Сборка проверена на Windows 11. На телефоне нужны [Shizuku](https://shizuku.rikka.app/download/) и роль приложения телефона для VOKS Agent.
 
-## Install and pair
+## Установка и сопряжение
 
-1. Download the [Windows installer](https://github.com/Ic3V0ke/VOKS/releases/download/v0.0.1-alpha/VOKS-0.0.1-Alpha-Windows-x64-Setup.exe) or [portable ZIP](https://github.com/Ic3V0ke/VOKS/releases/download/v0.0.1-alpha/VOKS-0.0.1-Alpha-Windows-x64-Portable.zip). To run portable, extract the ZIP and open **VOKS.exe**. Windows files are unsigned. The installer uses the official WebView2 bootstrapper when needed.
-2. Install the [Android APK](https://github.com/Ic3V0ke/VOKS/releases/download/v0.0.1-alpha/VOKS-0.0.1-Alpha-Android.apk) and start Shizuku with the [official setup guide](https://shizuku.rikka.app/guide/setup/).
-3. Open VOKS Agent. Grant Shizuku access, choose VOKS as the phone app, and allow Desktop connections. Grant contacts access to use your phonebook in Desktop.
-4. Put the phone and PC on the same local network. The PC may use Ethernet and the phone Wi-Fi. Start pairing in both apps and confirm the entire matching code on both devices.
-5. In Desktop, open **Settings → Sound**, choose your microphone and headphones, then place a short test call and unmute when ready.
+1. Скачайте [установщик Windows](https://github.com/Ic3V0ke/VOKS/releases/download/v0.0.1-alpha/VOKS-0.0.1-Alpha-Windows-x64-Setup.exe) или [Portable ZIP](https://github.com/Ic3V0ke/VOKS/releases/download/v0.0.1-alpha/VOKS-0.0.1-Alpha-Windows-x64-Portable.zip). Для Portable распакуйте архив и запустите **VOKS.exe**. Файлы Windows без цифровой подписи. При необходимости установщик загрузит официальный WebView2 Runtime.
+2. Установите [Android APK](https://github.com/Ic3V0ke/VOKS/releases/download/v0.0.1-alpha/VOKS-0.0.1-Alpha-Android.apk) и запустите Shizuku по [официальной инструкции](https://shizuku.rikka.app/guide/setup/).
+3. Откройте Agent, дайте доступ к Shizuku, выберите VOKS приложением телефона и разрешите подключение Desktop. Для телефонной книги включите доступ к контактам.
+4. Подключите телефон и ПК к одному роутеру. ПК может быть подключён через Ethernet, телефон через Wi-Fi. Начните сопряжение в обоих приложениях и сверьте весь код.
+5. В Desktop откройте **Настройки → Звук**, выберите микрофон и наушники и выполните короткий пробный вызов.
 
-### Upgrading from an internal build
+### Обновление внутренних сборок
 
-The Android release keeps the same package and increases its internal version code to 11. It supports an in-place upgrade from original VOKS development APKs through the signing lineage. APKs signed independently need the matching signing key. Keep your existing installation until you verify signature compatibility. On Windows, exit the running portable or installed copy before switching to Alpha. The NSIS installer allows the change from higher internal version numbers and uses the existing local profile.
+Android Agent сохраняет package ID и повышает внутренний код версии до 11. Цепочка подписи поддерживает установку поверх исходных APK VOKS. Для сборок со своей подписью нужен совместимый ключ. Перед переходом на альфу в Windows завершите запущенную копию через трей. NSIS допускает переход с более высокого внутреннего номера версии и использует существующий профиль Desktop.
 
-### Known limits
+### Известные ограничения
 
-Start Shizuku again if a phone reboot stops it. Once Shizuku is running on the tested TECNO, VOKS can make calls over LAN with Wireless Debugging off. Phone routing support depends on the firmware. Use the phone directly for emergency calls. Recording is off by default. Check the [release report](docs/STAGE-07.md) for the scope of the tests.
+После перезагрузки телефона может потребоваться снова запустить Shizuku. На проверенном TECNO после его запуска звонки по LAN работают с выключенной беспроводной отладкой. Аудиомаршрут зависит от прошивки. Для экстренных вызовов используйте телефон. Автоматическая запись разговоров выключена по умолчанию. [Результаты проверок](docs/STAGE-07.md)
 
-## Architecture and privacy
+## Архитектура и приватность
 
-Desktop uses Tauri, React, Rust and WASAPI. The native Kotlin Agent uses Android Telecom and a Shizuku UserService for the supported call route. Devices discover one another locally and use mutually authenticated TLS 1.3 across separate control and PCM audio sockets. [Architecture](docs/ARCHITECTURE.md)
+Desktop использует Tauri, React, Rust и WASAPI. Нативный Agent написан на Kotlin и использует Android Telecom и службу Shizuku для доступа к телефонному звуку на совместимых устройствах. Управление и PCM идут по раздельным соединениям с взаимной аутентификацией TLS 1.3. [Архитектура](docs/ARCHITECTURE.md)
 
-Contacts and call audio travel only between the phone and authorized PC. History, avatars, trusted-device data and recordings stay local. Desktop can check public GitHub release information on request or after you enable the automatic check. Share only anonymized diagnostic summaries.
+Контакты и звук передаются только между телефоном и доверенным ПК. История, аватарки, записи и данные сопряжения хранятся локально. Desktop обращается к GitHub при ручной проверке релизов или после включения автоматической проверки. При обращении в Issues прикладывайте только обезличенные данные.
 
-## Source and credits
+## Исходники и лицензии
 
-[Build from source](docs/DEVELOPMENT.md) · [Changelog](CHANGELOG.md) · [Releases](https://github.com/Ic3V0ke/VOKS/releases)
+[Как собрать](docs/DEVELOPMENT.md) · [История версий](CHANGELOG.md) · [Релизы](https://github.com/Ic3V0ke/VOKS/releases)
 
-Original VOKS code and artwork are [MIT licensed](LICENSE). Dependencies and audio retain their [third-party licenses](THIRD_PARTY_NOTICES.md).
+Код и графика VOKS распространяются по [MIT](LICENSE). У аудиофайлов и зависимостей [свои лицензии и сведения об авторах](THIRD_PARTY_NOTICES.md).

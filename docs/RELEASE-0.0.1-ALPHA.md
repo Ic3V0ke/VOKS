@@ -1,47 +1,35 @@
 > [!WARNING]
-> ⚠️ VOKS is currently an early experimental alpha release.
->
-> Full functionality has only been verified on the TECNO POVA 5 running Android 14. Compatibility with other smartphones is not guaranteed and depends on the manufacturer, firmware, system permissions, and available telephony audio routes.
->
-> The application may work partially or fail entirely on unsupported devices. Bugs, instability, and audio issues are possible.
-
-> [!WARNING]
 > ⚠️ VOKS находится на ранней стадии разработки и распространяется в качестве экспериментальной альфа-версии.
 >
 > На данный момент полноценная работоспособность подтверждена только на TECNO POVA 5 с Android 14. Совместимость с другими смартфонами не гарантируется и зависит от производителя, прошивки, системных разрешений и доступности телефонных аудиомаршрутов.
 >
 > На некоторых устройствах приложение может работать частично или не работать вовсе. Возможны ошибки, нестабильность и проблемы со звуком.
 
-## What’s in the alpha
+[English release notes](https://github.com/Ic3V0ke/VOKS/blob/v0.0.1-alpha/docs/RELEASE-0.0.1-ALPHA.md)
 
-- Make and answer regular Android SIM calls from Windows over an authenticated local network. Use your PC microphone and headphones.
-- Liquid Glass, Liquid Arrival, a movable in-call panel, contact pins, local history and custom avatars.
-- Local stereo WAV/FLAC recording with a visible REC indicator, optional RNNoise, seven assignable global shortcuts, and the Kenney/KDE sound library.
-- Reconnect to a trusted phone, run in the Windows tray, and opt into checking for new GitHub releases.
+## Возможности
 
-## Install
-
-1. Run **VOKS-0.0.1-Alpha-Windows-x64-Setup.exe** or extract the Portable ZIP and open **VOKS.exe**. The Windows builds are unsigned.
-2. Install **VOKS-0.0.1-Alpha-Android.apk** on Android and start [Shizuku using its official guide](https://shizuku.rikka.app/guide/setup/).
-3. Open VOKS Agent, grant Shizuku access, choose VOKS as the phone app, and allow the Agent to accept Desktop connections. Grant contacts access if you want to call from your address book.
-4. Put the phone and PC on the same local network. A PC connected by Ethernet and a phone connected by Wi-Fi work on the same router. Open pairing on both devices and verify the full matching code.
-5. In Desktop, select your microphone and headphones. Start a test call and unmute the microphone when you are ready.
-
-After Shizuku starts, the tested TECNO can use VOKS over LAN with Wireless Debugging off. A phone reboot can require starting Shizuku again. Android 12 or later can install the Agent. Call audio support is firmware-specific. iPhone is unsupported.
-
-The APK is signed with the VOKS release key. Its signing lineage upgrades the original internal builds signed by the VOKS development key. Independently signed builds require a matching signer. Keep your local data and check the package signature before switching builds.
-
-Incoming and outgoing calls were confirmed by the project owner. The release report distinguishes the checks on these artifacts from prior call tests and lists the remaining scenarios.
+- Принимайте и совершайте обычные мобильные звонки с компьютера. VOKS передаёт звук по защищённому соединению в локальной сети и использует микрофон и наушники ПК.
+- Liquid Glass, анимация Liquid Arrival, плавающая панель разговора, закрепы, аватарки и локальная история.
+- Локальная запись в стерео WAV или FLAC с индикатором REC, шумоподавление RNNoise, семь настраиваемых горячих клавиш и звуки Kenney и KDE Ocean.
+- Автоподключение к доверенному телефону, работа в трее Windows и необязательная проверка новых релизов GitHub.
 
 ## Установка
 
-1. Установите Desktop или распакуйте Portable ZIP и запустите **VOKS.exe**. Windows-сборки без цифровой подписи.
-2. Установите Agent на Android и запустите [Shizuku по официальной инструкции](https://shizuku.rikka.app/guide/setup/).
-3. Дайте Agent доступ к Shizuku, выберите VOKS приложением телефона и разрешите подключение Desktop. ПК и смартфон должны быть в одной локальной сети.
-4. Начните сопряжение в обоих приложениях, сверьте код, выберите микрофон и наушники в Desktop и выполните короткий пробный вызов.
+1. Запустите **VOKS-0.0.1-Alpha-Windows-x64-Setup.exe** или распакуйте Portable ZIP и откройте **VOKS.exe**. Файлы Windows без цифровой подписи.
+2. Установите **VOKS-0.0.1-Alpha-Android.apk**. Запустите Shizuku по [официальной инструкции](https://shizuku.rikka.app/guide/setup/).
+3. Дайте Agent доступ к Shizuku, выберите VOKS приложением телефона и разрешите подключение Desktop. Чтобы звонить из телефонной книги, разрешите доступ к контактам.
+4. Подключите ПК и смартфон к одному роутеру. ПК может использовать Ethernet, телефон — Wi‑Fi. Начните сопряжение в обоих приложениях и сверьте весь код.
+5. Выберите микрофон и наушники в Desktop, сделайте короткий пробный вызов и включите микрофон, когда будете готовы.
 
-После запуска Shizuku на протестированном TECNO постоянная беспроводная отладка не нужна. После перезагрузки телефона Shizuku может потребоваться запустить снова.
+## Совместимость и обновление
 
-## Verify the downloads
+Для установки Agent нужен Android 12 или новее. Возможность передавать телефонный звук зависит от прошивки. iPhone не поддерживается. На проверенном TECNO после запуска Shizuku постоянная беспроводная отладка не нужна. После перезагрузки телефона Shizuku может потребоваться запустить снова.
 
-Use the attached `SHA256SUMS.txt` to verify the Setup EXE, Portable ZIP and Android APK. More details are in the [release report](https://github.com/Ic3V0ke/VOKS/blob/v0.0.1-alpha/docs/STAGE-07.md).
+APK подписан релизным ключом VOKS. Цепочка подписи позволяет обновить исходные внутренние сборки VOKS. Для сборок со своей подписью нужен совместимый ключ. Перед переходом проверьте подпись пакета и сохраните локальные данные.
+
+## Результаты проверок
+
+Владелец проекта подтвердил входящие и исходящие звонки. В отчёте указано, что проверено на релизных файлах и какие сценарии подтверждены прежними тестами. [Отчёт о релизе](https://github.com/Ic3V0ke/VOKS/blob/main/docs/STAGE-07.md)
+
+Сверьте контрольные суммы установщика Windows, Portable ZIP и APK по приложенному файлу `SHA256SUMS.txt`.

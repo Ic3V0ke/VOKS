@@ -1,26 +1,26 @@
-# VOKS 0.0.1 · Experimental Alpha
+# VOKS 0.0.1 · Экспериментальная альфа
 
-[GitHub Release](https://github.com/Ic3V0ke/VOKS/releases/tag/v0.0.1-alpha) · [Installation](../README.md#install-and-pair) · [Third-party notices](../THIRD_PARTY_NOTICES.md)
+[Релиз](https://github.com/Ic3V0ke/VOKS/releases/tag/v0.0.1-alpha) · [Установка и сопряжение](../README.md#установка-и-сопряжение) · [Лицензии зависимостей](../THIRD_PARTY_NOTICES.md) · [English](https://github.com/Ic3V0ke/VOKS/blob/v0.0.1-alpha/docs/STAGE-07.md)
 
-Desktop and Android both display 0.0.1. Android keeps `dev.voks.agent` and uses versionCode 11. Desktop keeps `dev.voks.desktop`, so switching to the first public version uses the existing Windows profile. The release channel is Pre-release.
+Desktop и Android Agent показывают версию 0.0.1. Agent использует прежний идентификатор `dev.voks.agent` и внутренний код версии 11. Desktop использует прежний идентификатор `dev.voks.desktop`, поэтому при переходе на альфу сохраняется локальный профиль VOKS. Релиз опубликован как Pre-release.
 
-## What was verified
+## Что проверено
 
-| Area | Result |
+| Проверка | Результат |
 | --- | --- |
-| Windows 11 x64 installer | Unsigned NSIS installation succeeded for the current user. The Start menu entry and uninstaller were present. The generated installer offers an optional desktop shortcut and uses Microsoft's WebView2 bootstrapper if needed. |
-| Internal Windows versions | An isolated installation with a simulated 0.0.15 uninstall entry accepted 0.0.1. The installer and test uninstall preserved the real VOKS profile. |
-| Windows launch | The installed and portable binaries opened in WebView2 and connected over LAN to the already trusted TECNO. Version display, original sound library, Liquid Arrival preview and update selection were exercised. |
-| TECNO POVA 5, Android 14 | The signed release APK updated the internal 0.0.10 installation over Wireless ADB. Package data and trust were retained. Desktop recognized the Agent and Shizuku and connected again using the saved LAN pairing. |
-| Automated checks | 47 standard Rust tests, independent FLAC decoding, the paired-phone LAN session check, 12 Android unit tests and 14 PowerShell diagnostic checks passed. |
-| Actual calls | The project owner confirmed successful incoming and outgoing calls in earlier use. Earlier physical tests covered two-way audio, a 20-minute call, a locked screen and Wi-Fi recovery. The signed release artifacts were checked for installation, startup, reusing trust and reconnecting. |
+| Установщик Windows 11 x64 | Установка через NSIS прошла для текущего пользователя. Проверены ярлык в меню «Пуск» и удаление. Установщик предлагает создать ярлык на рабочем столе и загружает официальный компонент WebView2 при необходимости. |
+| Переход с внутренней версии Windows | 0.0.1 установилась в тестовом окружении с записью о версии 0.0.15. Установка и удаление тестовой копии сохранили профиль VOKS. |
+| Запуск на Windows | Версии из установщика и Portable ZIP запустились в WebView2 и подключились к доверенному TECNO по локальной сети. Проверены отображение версии, звуковая библиотека, предпросмотр Liquid Arrival и проверка обновлений. |
+| TECNO POVA 5, Android 14 | Подписанный APK обновил внутреннюю версию 0.0.10 через беспроводной ADB. Данные и сопряжение сохранились. Desktop распознал Agent и Shizuku и снова подключился по LAN. |
+| Автоматические тесты | Прошли 47 стандартных тестов Rust, независимое декодирование FLAC, проверка сопряжённой LAN-сессии, 12 тестов Android и 14 диагностических проверок PowerShell. |
+| Реальные звонки | Владелец проекта подтвердил входящие и исходящие вызовы по итогам предыдущих проверок. На телефоне тестировали двусторонний звук, 20-минутный разговор, звонки при заблокированном экране и восстановление Wi‑Fi. На релизных файлах проверены установка, запуск, сохранение сопряжения и переподключение. |
 
-A new 15–20 minute call, recording an agreed fragment and deliberately interrupting Wi-Fi during that call remain outside the tests observed on these exact release artifacts. Other Android models are untested. Screenshots show the released interfaces with a fictional dial-pad number and an Android settings page without personal details.
+Для релизных файлов остались отдельные проверки разговора на 15–20 минут, записи согласованного фрагмента и восстановления после отключения Wi‑Fi во время этого разговора. Другие модели Android пока не тестировались. На скриншотах показаны релизные интерфейсы с демонстрационным номером и обезличенными настройками Android.
 
-## Distribution and privacy
+## Публикация и приватность
 
-The public source snapshot uses a clean Git history. Build caches, local profiles, development prototypes, diagnostic reports, personal screenshots and signing material are excluded. The scan covers Git history, source files, WebView assets and the release payloads. Audio was checked against the approved pack.
+Исходники опубликованы отдельной копией с чистой историей Git. Локальные профили, кэши, прототипы, отчёты диагностики, личные скриншоты и ключи остались вне публичного репозитория. Проверены история Git, исходники, ресурсы WebView и содержимое релизных файлов. Аудиофайлы сверены с утверждённым набором.
 
-The Android APK is signed with a local release key and an Android signing lineage for the original internal signing certificate. The signing key and password remain in protected local storage. Both Windows binaries are unsigned. The NSIS Setup, Portable ZIP and APK have individual SHA-256 checksums in the release.
+APK подписан релизным ключом с цепочкой подписи от исходного внутреннего сертификата. Ключ и пароль находятся в защищённом локальном хранилище. Файлы Windows без цифровой подписи. Контрольные суммы установщика, Portable ZIP и APK опубликованы в релизе.
 
-The application source and new logo are distributed under MIT. Dependency licenses and credits are included separately, with the original terms for the bundled sounds. Android Voice SIP Agent was reviewed as a reference. The source comparison found no copied Kotlin blocks of eight consecutive substantive lines.
+Исходный код и логотип распространяются по MIT. Лицензии и сведения об авторах зависимостей приложены отдельно, для звуков сохранены условия оригинальных лицензий. Android Voice SIP Agent использовался как справочный материал. Сравнение исходников не выявило совпадающих блоков из восьми содержательных строк Kotlin подряд.
