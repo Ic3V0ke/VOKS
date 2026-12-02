@@ -1,0 +1,134 @@
+:root {
+  font-family: "Segoe UI", system-ui, sans-serif;
+  color: #162735;
+  background: #eaf0f3;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; }
+main { max-width: 1280px; margin: auto; padding: 28px clamp(18px, 4vw, 44px) 40px; }
+h1, h2, h3, p { margin: 0; }
+h1 { font-size: 2rem; line-height: 1.15; }
+h2 { font-size: 1.16rem; }
+h3 { font-size: 1rem; }
+button, select, input { font: inherit; color: inherit; border-radius: 5px; }
+button {
+  border: 1px solid #9cadb8;
+  background: #fff;
+  font-weight: 600;
+  padding: 7px 12px;
+  cursor: pointer;
+}
+button:hover:enabled { background: #e8f0f3; }
+button:disabled, select:disabled { opacity: .58; cursor: default; }
+:is(button, select, input, summary):focus-visible { outline: 2px solid #147f77; outline-offset: 3px; }
+.primary { color: white; border-color: #24485e; background: #24485e; }
+.primary:hover:enabled { background: #17364b; }
+.app-header { display: flex; align-items: baseline; gap: 14px; padding: 0 0 16px; border-bottom: 3px solid #24485e; margin-bottom: 22px; }
+.app-header p, .hint { color: #48606e; }
+.workspace { display: grid; grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr); gap: 18px; align-items: start; }
+.panel { background: #f9fbfc; border: 1px solid #c6d3db; border-radius: 7px; padding: 18px; min-width: 0; }
+.panel-header, .fact-row, .meter-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+.panel-header { margin-bottom: 14px; }
+.select-field { display: grid; gap: 4px; margin-bottom: 9px; font-weight: 600; }
+select, input { width: 100%; background: #fff; padding: 7px 8px; border: 1px solid #aebec8; font-weight: 400; }
+.meter-row { flex-wrap: nowrap; margin: 10px 0; }
+.meter-row span { flex: 0 0 82px; text-align: right; font-variant-numeric: tabular-nums; color: #385467; }
+meter { flex: 1; height: 15px; }
+meter::-webkit-meter-bar { background: #dce5e9; border: 0; border-radius: 3px; }
+meter::-webkit-meter-optimum-value { background: #147f77; }
+.section-rule { margin: 22px 0 16px; border-top: 1px solid #c6d3db; }
+.hint, .error, details, .device { margin-top: 10px; }
+.hint { font-size: .9rem; }
+.error { color: #922b25; overflow-wrap: anywhere; }
+.fact-row { padding: 6px 0; border-bottom: 1px solid #dbe3e7; }
+.device { padding: 8px 0; overflow-wrap: anywhere; }
+.device p { color: #48606e; }
+.status { font-size: .78rem; font-weight: 700; padding: 2px 6px; border-radius: 3px; overflow-wrap: anywhere; }
+.ok { background: #dcefe9; color: #15574e; }
+.issue { background: #f4e4d7; color: #774409; }
+.neutral { background: #e4ecf1; color: #314f61; }
+.backend { margin-top: 10px; }
+table { width: 100%; border-collapse: collapse; margin-top: 5px; }
+th, td { padding: 4px 3px; text-align: left; }
+.path { overflow-wrap: anywhere; font-size: .84rem; margin-top: 8px; }
+pre { max-height: 420px; overflow: auto; padding: 10px; border: 1px solid #c6d3db; background: #fff; }
+summary { cursor: pointer; color: #24485e; font-weight: 600; }
+details .select-field { margin-top: 6px; }
+.bridge-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.bridge-status { display: flex; flex-wrap: wrap; gap: 4px 20px; margin-bottom: 16px; padding: 8px 0; border-top: 1px solid #dbe3e7; border-bottom: 1px solid #dbe3e7; color: #385467; }
+.bridge-check { display: flex; align-items: center; gap: 8px; margin: 4px 0 12px; }
+.bridge-check input { width: auto; accent-color: #24485e; }
+.bridge-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.bridge-meters { margin-top: 16px; }
+.bridge-level { display: grid; gap: 4px; margin-bottom: 8px; }
+.bridge-level meter { width: 100%; }
+.bridge-level small { color: #48606e; font-variant-numeric: tabular-nums; }
+.bridge-meters input { padding: 0; border: 0; accent-color: #24485e; }
+.bridge-details { border-top: 1px solid #dbe3e7; padding-top: 9px; }
+.bridge-facts { display: grid; grid-template-columns: minmax(170px, .75fr) minmax(0, 1.25fr); gap: 0 15px; margin-bottom: 4px; }
+.bridge-facts dt, .bridge-facts dd { margin: 0; padding: 5px 0; border-bottom: 1px solid #dbe3e7; overflow-wrap: anywhere; }
+.bridge-facts dd { font-variant-numeric: tabular-nums; }
+.bridge-errors { padding-left: 20px; overflow-wrap: anywhere; }
+.probe-panel > summary { margin: 16px 0 10px; }
+.network-settings + .panel, .network-settings ~ .workspace { margin-top: 12px; }
+.network-results { display: flex; flex-wrap: wrap; gap: 7px; margin: 12px 0; }
+.network-results button span { font-size: .85rem; font-weight: normal; }
+.network-address { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: end; margin: 12px 0; }
+.network-address label { margin: 0; flex: 1 1 220px; }
+.network-confirmation, .network-startup { margin: 14px 0; }
+.network-confirmation output { display: block; font-family: Consolas, monospace; font-size: clamp(1.02rem, 3vw, 1.55rem); padding: 8px; margin: 5px 0; background: #e8f0f3; }
+.network-startup button, .phone-panel > .primary + .phone-notice { margin-top: 8px; }
+
+.phone-connections { display: flex; flex-wrap: wrap; gap: 5px 16px; color: #48606e; font-size: .88rem; }
+.phone-connections span::before { content: ""; display: inline-block; width: 7px; height: 7px; margin-right: 6px; border-radius: 50%; background: #899faa; }
+.phone-connections .ready::before { background: #237b60; }
+.phone-notice { padding: 8px 11px; margin: 4px 0 12px; background: #e8f0f3; color: #2e5062; }
+.dial-workspace { display: grid; grid-template-columns: minmax(205px, 280px) minmax(0, 1fr); align-items: start; gap: 28px; }
+.dial-pad { display: grid; gap: 8px; }
+.dial-pad .select-field { margin-bottom: 0; }
+.phone-number input { font-size: 1.4rem; font-variant-numeric: tabular-nums; background: #17394c; color: white; border-color: #17394c; }
+.phone-keypad { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; }
+.phone-keypad button { min-height: 36px; padding: 2px 6px; font-size: 1.05rem; font-variant-numeric: tabular-nums; }
+.answer-button { background: #216345; border-color: #216345; color: #fff; }
+.answer-button:hover:enabled { background: #194f37; }
+.danger-button { background: #fff; border-color: #a63a35; color: #8a302b; }
+.danger-button:hover:enabled { background: #f8e9e7; }
+.dial-submit { min-height: 42px; }
+.phone-contacts { min-width: 0; padding-left: 22px; border-left: 1px solid #d5e0e5; }
+.phone-contacts h3 { margin-bottom: 5px; }
+.contact-list { margin: 8px 0; padding: 0; list-style: none; max-height: 260px; overflow-y: auto; }
+.contact-list li + li { border-top: 1px solid #e0e8ec; }
+.contact-list button { width: 100%; padding: 6px 8px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 12px; border: 0; border-radius: 0; text-align: left; background: transparent; }
+.contact-list strong { overflow-wrap: anywhere; }
+.phone-digits { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.phone-call { margin: 0 0 12px; padding: 14px; border: 1px solid #c6d3db; border-left: 4px solid #24485e; }
+.phone-call-heading { display: flex; align-items: start; justify-content: space-between; gap: 8px; }
+.phone-call-heading h3 { font-size: 1.42rem; overflow-wrap: anywhere; }
+.phone-call-state, .phone-route { color: #385467; }
+.phone-clock { font-size: 1.32rem; font-variant-numeric: tabular-nums; color: #24485e; }
+.phone-actions { display: flex; gap: 7px; flex-wrap: wrap; margin-top: 10px; }
+.phone-levels { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 8px; }
+.phone-levels label { font-size: .85rem; }
+.phone-levels meter { display: block; width: 100%; }
+.phone-dtmf fieldset { border: 0; padding: 0; margin: 8px 0 0; max-width: 238px; }
+.phone-preferences { padding-top: 9px; border-top: 1px solid #d5e0e5; }
+.phone-preferences .bridge-grid { margin-top: 6px; gap: 0 18px; }
+.phone-checks { display: grid; gap: 4px; }
+.phone-checks input { width: auto; accent-color: #24485e; }
+.phone-preferences input[type="range"] { accent-color: #24485e; padding: 0; }
+.incoming-window { margin: 0; padding: 14px 18px; }
+.incoming-window h1 { margin-top: 10px; font-size: 1.6rem; overflow-wrap: anywhere; }
+.incoming-window .phone-actions button { min-width: 100px; }
+.incoming-window .error { margin-top: 6px; font-size: .88rem; }
+
+@media (max-width: 780px) {
+  .workspace, .bridge-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 550px) {
+  .dial-workspace { grid-template-columns: 1fr; gap: 14px; }
+  .phone-contacts { padding: 10px 0 0; border-left: 0; border-top: 1px solid #d5e0e5; }
+}

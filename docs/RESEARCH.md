@@ -1,0 +1,17 @@
+# Исследование Stage 00
+
+## Android Voice SIP Agent и TecnoCallAgent
+
+В Voice SIP Agent модуль `privileged` создаёт Shizuku UserService, проверяет права и аудиоатрибуцию, а `CallAudioTap` содержит обе реализации аудио. В прямом пути источник Rx — `VOICE_DOWNLINK`, для Tx вызывается `setPreferredDevice` с телефонным портом. Путь redirection сначала использует методы `AudioManager`. AIDL передаёт команды и дескрипторы IPC, а PCM в разделяемой памяти читается и пишется отдельными воркерами. `telephony` связывает Telecom и аудиосессию, `voice-api` описывает медиапорт и кадр, `gateway` координирует два направления с проверкой форматов. [Voice SIP Agent ac3f6a8](https://github.com/sparkcyf/android-voice-sip-agent/tree/ac3f6a8700197f4f0eac3b6baaddda31fe997591) · [AGENT.md](https://github.com/sparkcyf/android-voice-sip-agent/blob/ac3f6a8700197f4f0eac3b6baaddda31fe997591/AGENT.md) · [TECHNICAL.md](https://github.com/sparkcyf/android-voice-sip-agent/blob/ac3f6a8700197f4f0eac3b6baaddda31fe997591/TECHNICAL.md)
+
+Автор описывает роль shell, границы доступа через аудиополитику и зависимость от состояния вызова. В TecnoCallAgent на просмотренном коммите CI собирает Voice SIP Agent, а документация предупреждает о зависимости от модели и версии Android. Для TECNO LH7n потребовалось отдельное измерение. [Статья автора](https://blog.sparktour.me/en/posts/2026/10/10/android-shizuku-cellular-sip-gateway/) · [TecnoCallAgent c086da1](https://github.com/webmike254/TecnoCallAgent/tree/c086da1af73af6493facd78392423b9b02707086)
+
+## Shizuku 13.5.4 и ошибка MediaTek
+
+Shizuku запускает UserService через `app_process`. API v13 поддерживает конструктор с `Context`, Binder-регистрацию и специальную транзакцию `destroy`. В issue #1198 описаны `NullPointerException` в `LoadedApk.makeApplicationInner` и пропуск callback соединения на отдельных OEM-прошивках. В обсуждении есть случаи, где 13.5.4 работает на MediaTek. Это зависит от модели и сборки. [Shizuku](https://github.com/RikkaApps/Shizuku) · [Shizuku-API UserService](https://github.com/RikkaApps/Shizuku-API#user-service) · [Issue #1198](https://github.com/RikkaApps/Shizuku/issues/1198) · [Релиз 13.5.4](https://github.com/RikkaApps/Shizuku/releases/tag/v13.5.4)
+
+Если на другой установке 13.6.0 возникает тайм-аут, проверьте живой сервер, grant и журнал ошибки Shizuku. При совпадении с `makeApplicationInner` можно согласовать повторную проверку на официальной 13.5.4 и перезапустить сервер под shell. На текущем TECNO установлена 13.5.4. Смена версии и проверка 13.6.0 требуют отдельного решения пользователя.
+
+## Проверки аудиомаршрута
+
+AOSP связывает `CALL_AUDIO_INTERCEPTION` с системными методами. Положительный ответ `isPstnCallAudioInterceptable()` зависит от аудиопортов, а создание объектов зависит также от активного режима, формата и атрибуции процесса. `setPreferredDevice()` фиксирует запрос маршрута. Реально выбранный путь и отсутствие тихих данных проверяются после запуска потока. Agent на Stage 00 пользуется разрешениями уже запущенного UID 2000. [AOSP AudioManager](https://android.googlesource.com/platform/frameworks/base/+/refs/heads/main/media/java/android/media/AudioManager.java) · [AOSP AudioService](https://android.googlesource.com/platform/frameworks/base/+/refs/heads/main/services/core/java/com/android/server/audio/AudioService.java) · [AOSP Shell manifest](https://android.googlesource.com/platform/frameworks/base/+/refs/heads/main/packages/Shell/AndroidManifest.xml)

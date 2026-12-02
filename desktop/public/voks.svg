@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="512" height="512" fill="none">
+  <defs>
+    <linearGradient id="glass" x1="7" y1="2" x2="53" y2="65" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#214052"/><stop offset=".48" stop-color="#102732"/><stop offset="1" stop-color="#0C1726"/>
+    </linearGradient>
+    <linearGradient id="edge" x1="3" y1="1" x2="58" y2="63" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#A2E3DB" stop-opacity=".7"/><stop offset=".49" stop-color="#3D7381" stop-opacity=".25"/><stop offset="1" stop-color="#4274A3" stop-opacity=".6"/>
+    </linearGradient>
+    <linearGradient id="voice" x1="12" y1="37" x2="52" y2="20" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#66C8FF"/><stop offset=".58" stop-color="#90F8E3"/><stop offset="1" stop-color="#D2FF9B"/>
+    </linearGradient>
+    <linearGradient id="shine" x1="32" y1="3" x2="32" y2="25" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#DDFDFA" stop-opacity=".27"/><stop offset="1" stop-color="#DDFDFA" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect x="1" y="1" width="62" height="62" rx="17.5" fill="url(#glass)" stroke="url(#edge)" stroke-width="1.5"/>
+  <path d="M17 5h30c6.8 0 12 5.2 12 12v4C45 13 24 13 5 23v-6c0-6.8 5.2-12 12-12Z" fill="url(#shine)"/>
+  <path d="M13.5 29h7.2L29.5 46l12-24h9" stroke="#051920" stroke-opacity=".48" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M13.5 28h7.2L29.5 45l12-24h9" stroke="url(#voice)" stroke-width="6.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M13.5 39h3.5M47.5 32h3" stroke="url(#voice)" stroke-opacity=".66" stroke-width="3" stroke-linecap="round"/>
+</svg>

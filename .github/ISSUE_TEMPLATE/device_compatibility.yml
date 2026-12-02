@@ -1,0 +1,51 @@
+name: Device Compatibility Report
+description: Share anonymized results for an Android model
+title: "[Compatibility] "
+body:
+  - type: markdown
+    attributes:
+      value: Use the public model name. Share error codes and short anonymized status summaries only. Omit phone numbers, contacts, IMEI, serial numbers, IP addresses, recordings, keys and credentials.
+  - type: input
+    id: model
+    attributes:
+      label: Smartphone manufacturer and model
+      placeholder: TECNO POVA 5
+    validations:
+      required: true
+  - type: input
+    id: android
+    attributes:
+      label: Android version
+    validations:
+      required: true
+  - type: input
+    id: shizuku
+    attributes:
+      label: Shizuku version
+    validations:
+      required: true
+  - type: input
+    id: voks
+    attributes:
+      label: Desktop and Agent versions
+    validations:
+      required: true
+  - type: textarea
+    id: calls
+    attributes:
+      label: Incoming and outgoing calls
+      description: For each direction, say whether you could start or answer the call and end it.
+    validations:
+      required: true
+  - type: textarea
+    id: audio
+    attributes:
+      label: Audio from phone to PC and from PC to phone
+      description: Report each direction separately as working, failing, intermittent or untested.
+    validations:
+      required: true
+  - type: textarea
+    id: diagnostics
+    attributes:
+      label: Anonymized diagnostic details
+      description: Include audio route availability, Shizuku status, VOKS error codes and conditions such as screen lock or Wi-Fi reconnection.

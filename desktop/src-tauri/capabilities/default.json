@@ -1,0 +1,6 @@
+{
+  "identifier": "probe-window",
+  "description": "Native VOKS windows bundled with the Windows application.",
+  "windows": ["main", "incoming"],
+  "permissions": ["core:default"]
+}

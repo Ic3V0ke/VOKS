@@ -1,0 +1,28 @@
+name: Bug Report
+description: Report a reproducible problem in VOKS
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: Share anonymized details only. Remove phone numbers, contact names, call recordings, device IDs, local addresses, file paths and credentials from all attachments.
+  - type: input
+    id: version
+    attributes:
+      label: VOKS version and platform
+      placeholder: Desktop 0.0.1 Alpha on Windows 11
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+    validations:
+      required: true
+  - type: textarea
+    id: behavior
+    attributes:
+      label: Expected and observed behavior
+      description: Include an error code or a redacted screenshot if relevant.
+    validations:
+      required: true

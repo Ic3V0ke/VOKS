@@ -1,0 +1,75 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "VOKS Desktop",
+  "version": "0.0.1",
+  "identifier": "dev.voks.desktop",
+  "build": {
+    "beforeBuildCommand": "npm run build",
+    "beforeDevCommand": "npm run build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [{
+      "label": "main",
+      "create": false,
+      "title": "VOKS Desktop",
+      "decorations": false,
+      "visible": false,
+      "width": 1080,
+      "height": 780,
+      "minWidth": 390,
+      "minHeight": 560
+    }, {
+      "label": "incoming",
+      "create": false,
+      "title": "Входящий вызов VOKS",
+      "url": "index.html",
+      "width": 460,
+      "height": 272,
+      "transparent": true,
+      "backgroundColor": "#00000000",
+      "decorations": false,
+      "visible": false,
+      "focus": false,
+      "focusable": false,
+      "shadow": false,
+      "alwaysOnTop": true,
+      "skipTaskbar": true,
+      "resizable": false,
+      "minimizable": false,
+      "maximizable": false
+    }],
+    "security": {
+      "csp": "default-src 'self'; connect-src ipc: http://ipc.localhost https://api.github.com; style-src 'self'; img-src 'self' data: blob: http://voks-media.localhost; media-src http://voks-media.localhost; object-src 'none'; base-uri 'none'; frame-src 'none'"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["nsis"],
+    "publisher": "VOKS",
+    "licenseFile": "../../LICENSE",
+    "icon": ["icons/icon.ico"],
+    "resources": {
+      "../../scripts/adb-common.ps1": "scripts/adb-common.ps1",
+      "../../scripts/probe-device.ps1": "scripts/probe-device.ps1",
+      "../../LICENSE": "LICENSE",
+      "../../THIRD_PARTY_NOTICES.md": "THIRD_PARTY_NOTICES.md",
+      "../../third_party/WINDOWS_RUNTIME_NOTICES.txt": "third_party/WINDOWS_RUNTIME_NOTICES.txt",
+      "../../third_party/licenses/": "third_party/licenses/",
+      "../sounds/README.md": "sounds/README.md",
+      "../sounds/kenney-interface/*.txt": "sounds/kenney-interface/",
+      "../sounds/kenney-ui/*.txt": "sounds/kenney-ui/",
+      "../sounds/kde-ocean/*.txt": "sounds/kde-ocean/",
+      "../sounds/kde-ocean/*.license": "sounds/kde-ocean/"
+    },
+    "windows": {
+      "allowDowngrades": true,
+      "webviewInstallMode": { "type": "downloadBootstrapper", "silent": true },
+      "nsis": {
+        "installMode": "currentUser",
+        "languages": ["English", "Russian"],
+        "displayLanguageSelector": false
+      }
+    }
+  }
+}
